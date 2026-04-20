@@ -1,4 +1,5 @@
 import express from 'express';
+import cors from 'cors';
 import yahooFinance from 'yahoo-finance2';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -24,6 +25,16 @@ function getCached(key) {
 function setCache(key, data) {
   cache.set(key, { data, timestamp: Date.now() });
 }
+
+// Allow requests from Vite dev server and Capacitor WebView
+app.use(cors({
+  origin: [
+    'http://localhost:5173',
+    'http://localhost',
+    'https://localhost',
+    'capacitor://localhost',
+  ],
+}));
 
 // Suppress yahoo-finance2 validation noise
 yahooFinance.setGlobalConfig({ validation: { logErrors: false } });

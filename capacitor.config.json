@@ -1,0 +1,8 @@
+{
+  "appId": "com.fedealmeida.watchlist",
+  "appName": "Watchlist",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}

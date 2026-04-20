@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import WatchlistTable from './components/WatchlistTable.jsx';
 import SearchModal from './components/SearchModal.jsx';
+import { API_BASE } from './config.js';
 
 const STORAGE_KEY = 'watchlist_symbols_v1';
 const REFRESH_MS = 60_000;
@@ -31,7 +32,7 @@ export default function App() {
     }
     setLoading(true);
     try {
-      const res = await fetch(`/api/stocks?symbols=${symbolList.join(',')}`);
+      const res = await fetch(`${API_BASE}/api/stocks?symbols=${symbolList.join(',')}`);
       const data = await res.json();
       const map = {};
       (Array.isArray(data) ? data : []).forEach(item => {

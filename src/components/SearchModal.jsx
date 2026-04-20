@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { API_BASE } from '../config.js';
 
 export default function SearchModal({ onAdd, onClose, existingSymbols }) {
   const [query, setQuery] = useState('');
@@ -22,7 +23,7 @@ export default function SearchModal({ onAdd, onClose, existingSymbols }) {
     setStatus('searching');
     debounceRef.current = setTimeout(async () => {
       try {
-        const res = await fetch(`/api/search?q=${encodeURIComponent(q)}`);
+        const res = await fetch(`${API_BASE}/api/search?q=${encodeURIComponent(q)}`);
         const data = await res.json();
         setResults(Array.isArray(data) ? data : []);
         setStatus(data.length === 0 ? 'empty' : 'idle');
